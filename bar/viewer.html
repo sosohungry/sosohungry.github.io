@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>笔记 - sosohungry</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.7;
+    }
+    .header {
+      background: #1a1a1a;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .header a:hover { text-decoration: underline; }
+    .nav { display: flex; gap: 1.5rem; }
+    .nav a { color: #888; }
+    .nav a:hover { color: #667eea; }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .content {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 1rem; color: #fff; }
+    h2 { font-size: 1.4rem; margin: 1.5rem 0 1rem; color: #fff; }
+    h3 { font-size: 1.2rem; margin: 1rem 0 0.8rem; color: #fff; }
+    p { margin: 1rem 0; color: #ccc; }
+    code {
+      background: #2a2a2a;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-family: 'Fira Code', Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #2a2a2a;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; }
+    ul, ol { margin: 1rem 0; padding-left: 2rem; color: #ccc; }
+    li { margin: 0.5rem 0; }
+    blockquote {
+      border-left: 3px solid #667eea;
+      padding-left: 1rem;
+      margin: 1rem 0;
+      color: #888;
+    }
+    a { color: #667eea; }
+    a:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid #333; margin: 2rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #333; padding: 0.75rem; text-align: left; }
+    th { background: #2a2a2a; }
+    img { max-width: 100%; border-radius: 8px; }
+    .loading { color: #888; text-align: center; padding: 3rem; }
+    .error { color: #e55; text-align: center; padding: 3rem; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="index.html">← 笔记首页</a>
+    <div class="nav">
+      <a href="android/">Android</a>
+      <a href="agent/">Agent</a>
+      <a href="design-pattern/">设计模式</a>
+      <a href="cpp-jni/">C++ JNI</a>
+      <a href="esp32/">ESP32</a>
+    </div>
+  </div>
+  <div class="container">
+    <div id="content" class="content">
+      <div class="loading">加载中...</div>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const file = params.get('f');
+
+    async function loadNote() {
+      if (!file) {
+        document.getElementById('content').innerHTML = '<div class="error">请从笔记列表选择文章</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error('文件不存在');
+        const md = await res.text();
+        document.getElementById('content').innerHTML = marked.parse(md);
+        document.title = document.querySelector('h1')?.textContent + ' - 笔记' || '笔记';
+      } catch (e) {
+        document.getElementById('content').innerHTML = `<div class="error">加载失败: ${e.message}</div>`;
+      }
+    }
+
+    loadNote();
+  </script>
+</body>
+</html>

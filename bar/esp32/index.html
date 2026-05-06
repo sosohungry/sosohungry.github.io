@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 - 笔记</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #e0e0e0; min-height: 100vh; }
+    .header { background: #1a1a1a; padding: 1rem 2rem; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+    .header a { color: #667eea; text-decoration: none; font-size: 0.9rem; }
+    .header a:hover { text-decoration: underline; }
+    .nav { display: flex; gap: 1.5rem; }
+    .nav a { color: #888; }
+    .nav a:hover, .nav a.active { color: #667eea; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    h1 { font-size: 1.8rem; margin-bottom: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .note-list { display: flex; flex-direction: column; gap: 1rem; }
+    .note-item { background: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 1.25rem; text-decoration: none; color: inherit; transition: all 0.2s; }
+    .note-item:hover { border-color: #667eea; transform: translateX(5px); }
+    .note-item h2 { font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem; }
+    .note-item p { color: #888; font-size: 0.9rem; }
+    .note-item .date { font-size: 0.8rem; color: #666; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <a href="../index.html">← 笔记首页</a>
+    <div class="nav">
+      <a href="../android/">Android</a>
+      <a href="../agent/">Agent</a>
+      <a href="../design-pattern/">设计模式</a>
+      <a href="../cpp-jni/">C++ JNI</a>
+      <a href="esp32/" class="active">ESP32</a>
+    </div>
+  </div>
+  <div class="container">
+    <h1>ESP32</h1>
+    <div class="note-list">
+      <a href="../viewer.html?f=esp32/esp32-idf-quickstart.md" class="note-item">
+        <h2>ESP-IDF 开发快速入门</h2>
+        <p>使用 ESP-IDF 框架开发 ESP32 应用完整指南</p>
+        <div class="date">2026/05/05</div>
+      </a>
+      <a href="../viewer.html?f=esp32/wifi-ble-development.md" class="note-item">
+        <h2>WiFi 与 BLE 开发指南</h2>
+        <p>ESP32 无线通信功能开发实战</p>
+        <div class="date">2026/04/22</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
